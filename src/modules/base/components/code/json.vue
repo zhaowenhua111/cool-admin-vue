@@ -54,7 +54,9 @@ const { t } = useI18n();
 const text = computed(() => {
 	const v = props.modelValue || props.content;
 
-	if (isString(v)) {
+	if (v == null || v === '') {
+		return '';
+	} else if (isString(v)) {
 		return v;
 	} else if (isObject(v)) {
 		return JSON.stringify(v, null, 4);
